@@ -10,6 +10,7 @@ times that number theory — and, in passing, relativity — will never be usefu
 Hardy's own examples were wrong within a lifetime: number theory became RSA cryptography (1977);
 relativity became the correction every GPS satellite needs to stay accurate.
 
+- [Whack-a-Lemma](https://pure.microprediction.org/whack-a-lemma.html) — a game about who gets credit and when a proof should be public.
 - [Introduction](https://pure.microprediction.org/intro.html) — the Hardy problem, in full.
 - [The Ledger](https://pure.microprediction.org/ledger.html) — all twelve cases, receipts included.
 - [Map](https://pure.microprediction.org/map.html) — an interactive graph linking theorem to application.
@@ -20,3 +21,5 @@ relativity became the correction every GPS satellite needs to stay accurate.
 - [Other sites](https://pure.microprediction.org/others.html) — mathematics elsewhere on the web.
 
 Corrections, tighter citations, and additional cases are welcome via issue or PR.
+
+Open `docs/whack-a-lemma.html` directly to play locally. Run `node --test tests/research-game.test.js` to check every wish list in each mode. No package installation is needed.
