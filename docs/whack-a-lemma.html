@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whack-a-Lemma · pure</title>
+  <meta name="description" content="Make the rules of mathematical research. Can you keep your favorite wishes without a single contradiction? Play six whack-a-mole puzzles about priority, proof and publication.">
+  <link rel="stylesheet" href="game/game.css">
+  <script defer src="game/rules.js"></script>
+  <script defer src="game/art.js"></script>
+  <script defer src="game/play.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="hammer" viewBox="0 0 64 64">
+      <g stroke="#243530" stroke-width="3" stroke-linejoin="round" transform="rotate(-38 32 32)">
+        <rect x="27" y="22" width="10" height="39" rx="4" fill="#f6be5a"/>
+        <rect x="9" y="8" width="46" height="23" rx="5" fill="#ec794a"/>
+        <rect x="8" y="7" width="9" height="25" rx="3" fill="#ffb05e"/>
+        <rect x="47" y="7" width="9" height="25" rx="3" fill="#ffb05e"/>
+        <path d="M22 13h18" fill="none" stroke="#ffb57f" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .3-1 1-1 2M12 17v.15"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 7v2"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .4 6M4 4v6h6"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q3.5 4 0 8M19 5q6 7 0 14"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M9 15l6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <a href="./index.html" class="brand">pure<span>.</span></a>
+    <div class="tools">
+      <button id="sound" aria-label="Sound" aria-pressed="false" title="Toggle sound"><svg><use href="#mute"/></svg></button>
+      <button id="instructions"><svg><use href="#help"/></svg>How to play</button>
+      <button id="copy"><svg><use href="#share"/></svg>Share<span class="wide"> list</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1><svg aria-hidden="true"><use href="#hammer"/></svg>Whack-a-Lemma</h1>
+      <p>Make the rules of mathematical research. Whack a mole to see which wishes clash.</p>
+    </div>
+    <noscript>Enable JavaScript to play. You can also <a href="https://home.microprediction.org/essays/one-proof-two-verdicts.html">read the essay</a>.</noscript>
+    <div class="layout">
+      <section class="play" aria-label="Game">
+        <div class="scorebar" id="play">
+          <strong id="conflicts"></strong><span id="target"></span>
+          <div class="tools">
+            <button aria-label="Undo" id="back" disabled><svg><use href="#undo"/></svg>Undo</button>
+            <button aria-label="Reset" id="restart"><svg><use href="#reset"/></svg>Reset</button>
+          </div>
+        </div>
+        <div class="lawn">
+          <div id="board" role="group" aria-label="Six research cases"></div>
+          <div class="win" hidden><strong></strong><span></span></div>
+        </div>
+        <div class="modes">
+          <label><input type="checkbox" id="trusted" role="switch"><span>Trusted notice<small>Reveal a verified result on Monday without sharing the proof.</small></span></label>
+          <label><input type="checkbox" id="locked" role="switch"><span>Lock first to invent<small>Keep discovery credit compulsory. Can you still clear the board?</small></span></label>
+        </div>
+        <div class="feedback" role="status" aria-atomic="true"></div>
+      </section>
+      <aside>
+        <div class="listhead"><h2>My wish list</h2><button id="return"></button><output id="score"></output></div>
+        <div id="wishes"></div>
+        <div class="listfoot"><button id="everything">Select all</button><button id="nothing">Clear list</button></div>
+      </aside>
+    </div>
+    <footer>
+      <a href="https://home.microprediction.org/essays/one-proof-two-verdicts.html">Should You Try to Prove It?</a>
+      <a href="https://paper.stream/about.html">How paper.stream timestamps work</a>
+      <a href="https://github.com/microprediction/pure/tree/main/docs/game">Game source</a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
